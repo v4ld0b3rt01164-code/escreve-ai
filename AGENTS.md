@@ -41,9 +41,17 @@ Se todos falham com 429, mostra erro de quota. Se outro erro, quebra o loop.
 - Nenhuma auth, nenhuma rota protegida
 
 ### Tipos de texto (`lib/types.ts`)
-`"email" | "linkedin" | "product" | "bio"` — cada um com seu conjunto de campos em `DynamicForm.tsx`.
+`"instagram" | "facebook" | "linkedin" | "email" | "marketing"`
+Cada tipo com seu conjunto de campos em `DynamicForm.tsx` e prompt em `lib/prompts.ts`.
+
+### Ícones (`components/icons.tsx`)
+Componentes SVG inline para cada tipo de texto. Renderizados via `TypeIcon({ type })` no `TextTypeSelector`.
+
+### Animações (`app/globals.css`)
+Classes utilitárias `.animate-fade-in` e `.animate-fade-in-up` via `@keyframes`. Usadas em `HeroSection` e nos containers de `page.tsx`.
 
 ## Convenções de código
 - Componentes em `components/`, imports com `@/` (ex: `@/lib/types`)
 - Props tipadas com `interface Props` local em cada componente
 - `"use client"` só em componentes com estado/efeitos
+- Reset de formulário ao trocar tipo via `key={selectedType}` no `DynamicForm` (sem `useEffect`)
