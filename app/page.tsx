@@ -58,27 +58,37 @@ export default function Home() {
         }
       />
 
-      <div id="app" className="space-y-8 pb-16">
-        <TextTypeSelector value={selectedType} onChange={setSelectedType} />
+      <div id="app" className="space-y-8 pb-24">
+        <div className="animate-fade-in-up">
+          <TextTypeSelector value={selectedType} onChange={setSelectedType} />
+        </div>
 
         {selectedType && (
-          <DynamicForm
-            type={selectedType}
-            onGenerate={handleGenerate}
-            loading={loading}
-          />
+          <div key={selectedType} className="animate-fade-in-up">
+            <DynamicForm
+              type={selectedType}
+              onGenerate={handleGenerate}
+              loading={loading}
+            />
+          </div>
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-500 bg-red-900/50 p-4 text-red-200">
+          <div className="animate-fade-in-up rounded-lg border border-red-500 bg-red-900/20 p-4 text-red-200">
             {error}
           </div>
         )}
 
-        {result && <ResultCard text={result} />}
+        {result && (
+          <div className="animate-fade-in-up">
+            <ResultCard text={result} />
+          </div>
+        )}
 
         {history.length > 0 && (
-          <HistoryList history={history} onSelect={setResult} />
+          <div className="animate-fade-in-up">
+            <HistoryList history={history} onSelect={setResult} />
+          </div>
         )}
       </div>
     </div>

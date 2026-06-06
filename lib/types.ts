@@ -7,7 +7,7 @@ export const toneOptions: { value: Tone; label: string }[] = [
   { value: "persuasivo", label: "Persuasivo" },
 ]
 
-export type TextType = "email" | "linkedin" | "product" | "bio"
+export type TextType = "instagram" | "facebook" | "linkedin" | "email" | "marketing"
 
 export type FieldConfig = {
   name: string

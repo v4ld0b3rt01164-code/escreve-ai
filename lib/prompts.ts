@@ -1,6 +1,30 @@
 import type { TextType } from "./types"
 
 const templates: Record<TextType, (fields: Record<string, string>) => string> = {
+  instagram: (f) =>
+    `Gere uma legenda para post no Instagram em português.
+Tema: ${f.topic}
+Público-alvo: ${f.audience}
+Tom: ${f.tone}
+
+Retorne apenas a legenda, com emojis relevantes e hashtags no final. Maximum 4 hashtags.`,
+
+  facebook: (f) =>
+    `Gere um post para Facebook em português.
+Tema: ${f.topic}
+Objetivo: ${f.goal}
+Tom: ${f.tone}
+
+Retorne o post completo com texto envolvente e chamada para ação no final. Use no máximo 3 hashtags.`,
+
+  linkedin: (f) =>
+    `Gere um post para o LinkedIn em português.
+Tema: ${f.topic}
+Objetivo: ${f.goal}
+Tom: ${f.tone}
+
+Retorne o post completo com corpo estruturado e hashtags relevantes no final.`,
+
   email: (f) =>
     `Gere um email profissional em português.
 Para quem: ${f.to}
@@ -9,31 +33,14 @@ Tom: ${f.tone}
 
 Retorne apenas o corpo do email, sem assunto, sem destinatário e sem saudação genérica.`,
 
-  linkedin: (f) =>
-    `Gere um post para o LinkedIn em português.
-Tema: ${f.topic}
-Objetivo: ${f.goal}
-Tom: ${f.tone}
-
-Retorne o post completo com corpo e hashtags relevantes.`,
-
-  product: (f) =>
-    `Gere uma descrição de produto em português.
-Nome do produto: ${f.name}
+  marketing: (f) =>
+    `Gere um texto de marketing para produto ou serviço em português.
+Produto/Serviço: ${f.product}
 Público-alvo: ${f.audience}
 Diferenciais: ${f.differentiators}
 Tom: ${f.tone}
 
-Retorne uma descrição persuasiva e bem estruturada no tom solicitado.`,
-
-  bio: (f) =>
-    `Gere uma bio profissional em português.
-Nome: ${f.name}
-Cargo: ${f.role}
-Experiência: ${f.experience}
-Tom: ${f.tone}
-
-Retorne apenas a bio, em parágrafo único e fluido.`,
+Retorne um texto persuasivo e bem estruturado destacando benefícios e chamada para ação.`,
 }
 
 export function buildPrompt(type: TextType, fields: Record<string, string>): string {
