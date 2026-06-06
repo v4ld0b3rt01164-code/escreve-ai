@@ -1,15 +1,17 @@
 import OpenAI from "openai"
 
-const openai = new OpenAI({
-  baseURL: "https://openrouter.ai/api/v1",
-  apiKey: process.env.OPENROUTER_API_KEY || "",
-  defaultHeaders: {
-    "HTTP-Referer": process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000",
-    "X-Title": "EscreveAI",
-  },
-})
+function createClient() {
+  return new OpenAI({
+    baseURL: "https://openrouter.ai/api/v1",
+    apiKey: process.env.OPENROUTER_API_KEY || "sk-placeholder",
+    defaultHeaders: {
+      "HTTP-Referer": process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000",
+      "X-Title": "EscreveAI",
+    },
+  })
+}
 
 const models = [
   "openai/gpt-oss-120b:free",
@@ -36,7 +38,8 @@ export async function generateText(prompt: string): Promise<string> {
 
   for (const model of models) {
     try {
-      const completion = await openai.chat.completions.create({
+      const client = createClient()
+      const completion = await client.chat.completions.create({
         model,
         messages: [{ role: "user", content: prompt }],
         max_tokens: 1024,
